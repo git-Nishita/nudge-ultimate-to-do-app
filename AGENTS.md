@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+<!-- AGENT-MEMORY:BEGIN -->
+- App state lives in a zustand store persisted to localStorage (`src/lib/mochi/store.ts`); no backend — the app must stay private and offline-friendly.
+- The workspace UI is lazy-loaded inside `<ClientOnly>` on `/` because it reads browser storage; never render it during SSR.
+- View-filter rules (Today/Inbox/Upcoming) live as pure functions in `src/lib/mochi/selectors.ts` and are covered by `src/test/mochi-rules.test.ts`.
+- Side effects of completing a task (chime, confetti, toast, mascot) go through `src/lib/mochi/effects.ts`, not the store.
+- Installability is manifest-only (`public/manifest.webmanifest`); no service worker yet.
+<!-- AGENT-MEMORY:END -->

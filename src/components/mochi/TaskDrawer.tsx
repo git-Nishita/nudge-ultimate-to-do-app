@@ -41,7 +41,7 @@ export function TaskDrawer() {
   const openTask = useMochi((s) => s.openTask);
   return (
     <Sheet open={!!openTaskId && !!task} onOpenChange={(o) => !o && openTask(null)}>
-      <SheetContent side="right" className="flex w-full flex-col gap-0 overflow-hidden border-l bg-card p-0 sm:max-w-xl [&>button:last-child]:hidden">
+      <SheetContent side="right" className="flex w-full flex-col gap-0 overflow-hidden border-l bg-card p-0 sm:max-w-xl [&>button:first-child]:hidden">
         {task && <DrawerBody key={task.id} task={task} />}
       </SheetContent>
     </Sheet>
