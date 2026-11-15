@@ -291,3 +291,25 @@
   transform-origin: bottom center;
   animation: breathe 3.2s ease-in-out infinite;
 }
+
+/* Google sign-in button (Google branding: light / dark themes) */
+:root {
+  --google-btn-bg: #ffffff;
+  --google-btn-border: #747775;
+  --google-btn-text: #1f1f1f;
+}
+.dark {
+  --google-btn-bg: #131314;
+  --google-btn-border: #8e918f;
+  --google-btn-text: #e3e3e3;
+}
+@utility google-btn {
+  background: var(--google-btn-bg);
+  border: 1px solid var(--google-btn-border);
+  color: var(--google-btn-text);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  padding: 10px 12px;
+  gap: 10px;
+}

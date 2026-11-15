@@ -56,6 +56,7 @@ export interface Settings {
   sidebarCollapsed: boolean;
   viewMode: ViewMode;
   calloutOpen: Record<string, boolean>;
+  spotifyUri: string;
 }
 
 export type Selection = { kind: "smart"; id: SmartViewId } | { kind: "page"; id: string };

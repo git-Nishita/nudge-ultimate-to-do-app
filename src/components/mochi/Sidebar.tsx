@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, Reorder } from "framer-motion";
-import { ChevronsLeft, ChevronsRight, MoreHorizontal, Moon, Palette, Pencil, Plus, Search, Settings, Sun, Trash2 } from "lucide-react";
+import { ChevronsLeft, ChevronsRight, Headphones, MoreHorizontal, Moon, Palette, Pencil, Plus, Search, Settings, Sun, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -30,6 +30,7 @@ import { cn } from "@/lib/utils";
 import { MochiCat, useMascotPose } from "./Mascot";
 import { PomodoroTimer } from "./PomodoroTimer";
 import { EmojiPicker, Kbd } from "./bits";
+import { AccountMenu } from "./AccountMenu";
 
 export function Sidebar() {
   const collapsed = useMochi((s) => s.settings.sidebarCollapsed);
@@ -74,7 +75,9 @@ export function Sidebar() {
           </div>
           <div className="space-y-2 border-t border-sidebar-border p-3">
             <PomodoroTimer />
+            <LofiButton />
             <FooterButtons />
+            <AccountMenu />
           </div>
         </>
       )}
@@ -347,6 +350,20 @@ function PageItem({ page }: { page: Page }) {
   );
 }
 
+function LofiButton({ compact = false }: { compact?: boolean }) {
+  const open = useMochi((s) => s.lofiOpen);
+  const setOpen = useMochi((s) => s.setLofiOpen);
+  return compact ? (
+    <Button variant={open ? "kawaii" : "soft"} size="icon" onClick={() => setOpen(!open)} aria-label="Lofi radio">
+      <Headphones />
+    </Button>
+  ) : (
+    <Button variant={open ? "kawaii" : "matcha"} size="sm" className="w-full" onClick={() => setOpen(!open)}>
+      <Headphones /> {open ? "Hide lofi radio" : "Lofi radio"}
+    </Button>
+  );
+}
+
 function FooterButtons() {
   const theme = useMochi((s) => s.settings.theme);
   const updateSettings = useMochi((s) => s.updateSettings);
@@ -420,6 +437,7 @@ function CollapsedRail({ pose, onExpand }: { pose: ReturnType<typeof useMascotPo
           ))}
       </div>
       <PomodoroTimer compact />
+      <LofiButton compact />
       <Button
         variant="soft"
         size="icon"
@@ -431,6 +449,7 @@ function CollapsedRail({ pose, onExpand }: { pose: ReturnType<typeof useMascotPo
       <Button variant="soft" size="icon" onClick={() => setSettingsOpen(true)} aria-label="Settings">
         <Settings />
       </Button>
+      <AccountMenu compact />
     </div>
   );
 }

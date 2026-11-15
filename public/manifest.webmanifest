@@ -2,7 +2,7 @@
   "name": "MochiTask",
   "short_name": "MochiTask",
   "description": "A cozy task and habit workspace.",
-  "start_url": "/",
+  "start_url": "/app",
   "display": "standalone",
   "background_color": "#FDFBF7",
   "theme_color": "#FDFBF7",

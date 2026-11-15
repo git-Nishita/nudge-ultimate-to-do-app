@@ -8,6 +8,7 @@ export const DEFAULT_SETTINGS: Settings = {
   sidebarCollapsed: false,
   viewMode: "list",
   calloutOpen: {},
+  spotifyUri: "playlist/37i9dQZF1DWWQRwui0ExPn",
 };
 
 /** Built fresh on every call so due dates stay relative to "now". */

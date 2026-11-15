@@ -22,6 +22,7 @@ interface UIState {
   settingsOpen: boolean;
   celebrateAt: number;
   quickAddFocusAt: number;
+  lofiOpen: boolean;
 }
 
 interface Actions {
@@ -31,6 +32,7 @@ interface Actions {
   setSettingsOpen: (open: boolean) => void;
   celebrate: () => void;
   focusQuickAdd: () => void;
+  setLofiOpen: (open: boolean) => void;
 
   addTask: (t: Partial<Task> & { title: string }) => string;
   updateTask: (id: string, patch: Partial<Task>) => void;
@@ -73,6 +75,7 @@ export const useMochi = create<MochiState>()(
       settingsOpen: false,
       celebrateAt: 0,
       quickAddFocusAt: 0,
+      lofiOpen: false,
 
       select: (selection) => set({ selection }),
       openTask: (openTaskId) => set({ openTaskId }),
@@ -80,6 +83,7 @@ export const useMochi = create<MochiState>()(
       setSettingsOpen: (settingsOpen) => set({ settingsOpen }),
       celebrate: () => set({ celebrateAt: Date.now() }),
       focusQuickAdd: () => set({ quickAddFocusAt: Date.now() }),
+      setLofiOpen: (lofiOpen) => set({ lofiOpen }),
 
       addTask: (t) => {
         const id = uid("task");
@@ -212,6 +216,12 @@ export const useMochi = create<MochiState>()(
       name: STORAGE_KEY,
       version: 1,
       storage: createJSONStorage(() => localStorage),
+      // Hydrated per signed-in user by loadWorkspaceFor().
+      skipHydration: true,
+      merge: (persisted, current) => {
+        const p = (persisted ?? {}) as Partial<MochiState>;
+        return { ...current, ...p, settings: { ...current.settings, ...(p.settings ?? {}) } };
+      },
       partialize: (s) => ({
         version: s.version,
         pages: s.pages,
@@ -222,6 +232,25 @@ export const useMochi = create<MochiState>()(
     },
   ),
 );
+
+/**
+ * Point the store at this user's own saved workspace on this device.
+ * Tasks saved before sign-in existed are adopted by the first account that signs in.
+ */
+export async function loadWorkspaceFor(userId: string): Promise<void> {
+  const key = `${STORAGE_KEY}:${userId}`;
+  const legacy = localStorage.getItem(STORAGE_KEY);
+  if (!localStorage.getItem(key) && legacy) {
+    localStorage.setItem(key, legacy);
+    localStorage.removeItem(STORAGE_KEY);
+  }
+  useMochi.persist.setOptions({ name: key });
+  if (localStorage.getItem(key)) {
+    await useMochi.persist.rehydrate();
+  } else {
+    useMochi.getState().resetToSample();
+  }
+}
 
 export function exportBackup(): string {
   const { pages, tasks, settings } = useMochi.getState();

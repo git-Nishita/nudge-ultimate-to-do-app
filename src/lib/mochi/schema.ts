@@ -36,6 +36,7 @@ const settings = z
     sidebarCollapsed: z.boolean(),
     viewMode: z.enum(["list", "kanban", "calendar"]),
     calloutOpen: z.record(z.boolean()),
+    spotifyUri: z.string(),
   })
   .partial();
 
