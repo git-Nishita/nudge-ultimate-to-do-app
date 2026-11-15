@@ -50,7 +50,7 @@ export function CalendarView({ tasks }: { tasks: Task[] }) {
         <h3 className="font-display text-lg font-bold">
           {mode === "month"
             ? format(cursor, "MMMM yyyy")
-            : `${format(days[0], "MMM d")} – ${format(days[days.length - 1], "MMM d")}`}
+            : `${format(days[0]!, "MMM d")} – ${format(days[days.length - 1]!, "MMM d")}`}
         </h3>
         <div className="ml-auto flex items-center gap-1">
           <div className="mr-2 flex rounded-full bg-muted p-1">
@@ -86,7 +86,7 @@ export function CalendarView({ tasks }: { tasks: Task[] }) {
         ))}
       </div>
       <motion.div
-        key={`${mode}-${toISODate(days[0])}`}
+        key={`${mode}-${toISODate(days[0]!)}`}
         initial={{ opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
         className="grid grid-cols-7 gap-1.5"

@@ -26,7 +26,7 @@ export interface Task {
   id: string;
   pageId: string | null;
   title: string;
-  emoji?: string;
+  emoji?: string | undefined;
   status: TaskStatus;
   priority: Priority;
   dueDate: string | null; // yyyy-MM-dd

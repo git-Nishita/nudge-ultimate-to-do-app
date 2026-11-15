@@ -76,7 +76,7 @@ export const TAG_PALETTE = [
 export function tagColor(tag: string): string {
   let h = 0;
   for (let i = 0; i < tag.length; i++) h = (h * 31 + tag.charCodeAt(i)) >>> 0;
-  return TAG_PALETTE[h % TAG_PALETTE.length];
+  return TAG_PALETTE[h % TAG_PALETTE.length]!;
 }
 
 export const EMOJI_CHOICES = [

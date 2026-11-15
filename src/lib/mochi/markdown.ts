@@ -19,13 +19,13 @@ export function parseBlocks(md: string): Block[] {
     const l = raw.trimEnd();
     if (!l.trim()) return { type: "spacer", line };
     const h = /^(#{1,3})\s+(.*)$/.exec(l);
-    if (h) return { type: "heading", level: h[1].length as 1 | 2 | 3, text: h[2], line };
+    if (h) return { type: "heading", level: (h[1] ?? "#").length as 1 | 2 | 3, text: h[2] ?? "", line };
     const c = CHECK_RE.exec(l);
-    if (c) return { type: "check", checked: !!c[1] && c[1].toLowerCase() === "x", text: c[2], line };
+    if (c) return { type: "check", checked: (c[1] ?? "").toLowerCase() === "x", text: c[2] ?? "", line };
     const b = /^\s*[-*]\s+(.*)$/.exec(l);
-    if (b) return { type: "bullet", text: b[1], line };
+    if (b) return { type: "bullet", text: b[1] ?? "", line };
     const q = /^>\s?(.*)$/.exec(l);
-    if (q) return { type: "callout", text: q[1], line };
+    if (q) return { type: "callout", text: q[1] ?? "", line };
     return { type: "paragraph", text: l, line };
   });
 }

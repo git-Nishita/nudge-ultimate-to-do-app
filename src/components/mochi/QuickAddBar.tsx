@@ -48,7 +48,7 @@ export function QuickAddBar() {
     setTitle("");
   };
 
-  const cycle = <T,>(order: T[], v: T) => order[(order.indexOf(v) + 1) % order.length];
+  const cycle = <T,>(order: T[], v: T) => order[(order.indexOf(v) + 1) % order.length]!;
 
   return (
     <div className="rounded-2xl border bg-card p-2 shadow-soft transition-shadow focus-within:shadow-pop focus-within:ring-2 focus-within:ring-ring">
@@ -89,7 +89,7 @@ export function QuickAddBar() {
                   type="button"
                   className={chip}
                   onClick={() => {
-                    setDue(iso);
+                    setDue(iso ?? null);
                     setDueOpen(false);
                   }}
                 >

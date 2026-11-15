@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { DEFAULT_SETTINGS } from "./sample-data";
-import type { WorkspaceData } from "./types";
+import type { Settings, WorkspaceData } from "./types";
 
 const subtask = z.object({ id: z.string(), text: z.string(), completed: z.boolean() });
 const task = z.object({
@@ -60,6 +60,11 @@ export function parseBackup(raw: string): WorkspaceData {
     version: 1,
     pages: res.data.pages,
     tasks: res.data.tasks,
-    settings: { ...DEFAULT_SETTINGS, ...res.data.settings },
+    settings: {
+      ...DEFAULT_SETTINGS,
+      ...(Object.fromEntries(
+        Object.entries(res.data.settings ?? {}).filter(([, v]) => v !== undefined),
+      ) as Partial<Settings>),
+    },
   };
 }

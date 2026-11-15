@@ -1,0 +1,10 @@
+{
+  "name": "MochiTask",
+  "short_name": "MochiTask",
+  "description": "A cozy task and habit workspace.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FDFBF7",
+  "theme_color": "#FDFBF7",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

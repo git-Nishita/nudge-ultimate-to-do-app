@@ -112,10 +112,10 @@ function KanbanCard({ task }: { task: Task }) {
           </div>
         )}
         <div className="flex justify-between opacity-0 transition-opacity group-hover:opacity-100">
-          <MoveBtn disabled={idx === 0} onClick={() => setTaskStatus(task.id, STATUS_ORDER[idx - 1])} dir="left" />
+          <MoveBtn disabled={idx === 0} onClick={() => setTaskStatus(task.id, STATUS_ORDER[idx - 1]!)} dir="left" />
           <MoveBtn
             disabled={idx === STATUS_ORDER.length - 1}
-            onClick={() => setTaskStatus(task.id, STATUS_ORDER[idx + 1])}
+            onClick={() => setTaskStatus(task.id, STATUS_ORDER[idx + 1]!)}
             dir="right"
           />
         </div>

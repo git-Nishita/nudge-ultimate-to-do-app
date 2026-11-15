@@ -105,7 +105,7 @@ export function EmojiPicker({
   children,
   align = "start",
 }: {
-  value?: string;
+  value?: string | undefined;
   onChange: (e: string) => void;
   children: ReactNode;
   align?: "start" | "center" | "end";

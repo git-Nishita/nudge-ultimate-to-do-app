@@ -166,7 +166,7 @@ export const useMochi = create<MochiState>()(
           id,
           title,
           emojiIcon,
-          coverPattern: coverPattern ?? COVERS[pages.length % COVERS.length],
+          coverPattern: coverPattern ?? COVERS[pages.length % COVERS.length]!,
           calloutNote: "A fresh little space. What would make today feel lovely? 🌷",
           order: pages.length ? Math.max(...pages.map((p) => p.order)) + 1 : 0,
           createdAt: new Date().toISOString(),
