@@ -122,7 +122,7 @@ function PageHeader() {
         )}
       </div>
       <div className="mx-auto max-w-5xl px-10">
-        <div className="-mt-10 mb-2">
+        <div className="relative z-10 -mt-10 mb-2">
           {page ? (
             <EmojiPicker value={page.emojiIcon} onChange={(e) => updatePage(page.id, { emojiIcon: e })}>
               <motion.button
