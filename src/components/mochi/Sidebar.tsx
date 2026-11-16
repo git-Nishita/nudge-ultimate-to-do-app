@@ -54,7 +54,7 @@ export function Sidebar() {
                 <MochiCat pose={pose} size={38} />
               </div>
               <div className="min-w-0 flex-1">
-                <div className="font-display text-lg font-bold leading-tight">MochiTask</div>
+                <div className="font-display text-lg font-bold leading-tight">NUDGE</div>
                 <div className="truncate text-[11px] text-muted-foreground">{copy}</div>
               </div>
               <Button
