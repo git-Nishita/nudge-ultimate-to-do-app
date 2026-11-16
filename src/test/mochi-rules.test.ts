@@ -97,8 +97,15 @@ describe("notes & backup", () => {
     expect(toggleCheckLine("a\n[ ] milk\n[x] tea", 1)).toBe("a\n[x] milk\n[x] tea");
     expect(parseBlocks("[] empty")[0]).toMatchObject({ type: "check", checked: false });
   });
-  it("rejects a file that isn't a MochiTask backup", () => {
+  it("rejects a file that isn't a NUDGE backup", () => {
     expect(() => parseBackup('{"hello":1}')).toThrow();
+  });
+  it("rejects a backup whose music link isn't a Spotify playlist/album/track path", () => {
+    const bad = JSON.stringify({ pages: [], tasks: [], settings: { spotifyUri: "../../evil?x=1" } });
+    expect(() => parseBackup(bad)).toThrow();
+    const good = JSON.stringify({ pages: [], tasks: [], settings: { spotifyUri: "album/4aawyAB9vmqN3uQ7FjRGTy", calloutOpen: { p1: true } } });
+    expect(parseBackup(good).settings.spotifyUri).toBe("album/4aawyAB9vmqN3uQ7FjRGTy");
+    expect(parseBackup(good).settings.calloutOpen).toEqual({ p1: true });
   });
 });
 

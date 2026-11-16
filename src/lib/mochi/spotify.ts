@@ -25,6 +25,12 @@ export function parseSpotifyLink(input: string): string | null {
   return null;
 }
 
-export function embedUrl(uri: string, dark: boolean): string {
+/** True for a "kind/id" path such as "playlist/37i9dQZF1DWWQRwui0ExPn". */
+export function isSpotifyPath(uri: string): boolean {
+  return new RegExp(`^(${KINDS})/[A-Za-z0-9]{10,}$`).test(uri);
+}
+
+export function embedUrl(rawUri: string, dark: boolean): string {
+  const uri = isSpotifyPath(rawUri) ? rawUri : (LOFI_STATIONS[0]?.uri ?? "playlist/37i9dQZF1DWWQRwui0ExPn");
   return `https://open.spotify.com/embed/${uri}?utm_source=generator${dark ? "&theme=0" : ""}`;
 }

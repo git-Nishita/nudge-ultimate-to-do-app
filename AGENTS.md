@@ -35,4 +35,5 @@ use the editor.
 - View-filter rules (Today/Inbox/Upcoming) live as pure functions in `src/lib/mochi/selectors.ts` and are covered by `src/test/mochi-rules.test.ts`.
 - Side effects of completing a task (chime, confetti, toast, mascot) go through `src/lib/mochi/effects.ts`, not the store.
 - Installability is manifest-only (`public/manifest.webmanifest`); no service worker yet.
+- `package.json` `overrides` pins patched versions of framework sub-dependencies (seroval, js-yaml, source-map-js); re-run the dependency scan before removing any, since they close known advisories.
 <!-- AGENT-MEMORY:END -->

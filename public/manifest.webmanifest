@@ -1,6 +1,6 @@
 {
-  "name": "MochiTask",
-  "short_name": "MochiTask",
+  "name": "NUDGE",
+  "short_name": "NUDGE",
   "description": "A cozy task and habit workspace.",
   "start_url": "/app",
   "display": "standalone",

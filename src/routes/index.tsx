@@ -4,9 +4,9 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "MochiTask — Cozy Task & Habit Workspace" },
+      { title: "NUDGE — Cozy Task & Habit Workspace" },
       { name: "description", content: "A cozy Notion-style task and habit workspace with Mochi the cat, a tea timer and lofi music." },
-      { property: "og:title", content: "MochiTask — Cozy Task & Habit Workspace" },
+      { property: "og:title", content: "NUDGE — Cozy Task & Habit Workspace" },
       { property: "og:description", content: "Pastel lists, boards and calendars with a sleepy cat companion." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

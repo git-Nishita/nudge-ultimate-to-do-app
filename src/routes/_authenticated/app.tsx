@@ -6,9 +6,9 @@ const MochiApp = lazy(() => import("@/components/mochi/MochiApp"));
 export const Route = createFileRoute("/_authenticated/app")({
   head: () => ({
     meta: [
-      { title: "Your workspace · MochiTask" },
-      { name: "description", content: "Your cozy MochiTask workspace with lists, boards, a calendar, a tea timer and lofi music." },
-      { property: "og:title", content: "Your workspace · MochiTask" },
+      { title: "Your workspace · NUDGE" },
+      { name: "description", content: "Your cozy NUDGE workspace with lists, boards, a calendar, a tea timer and lofi music." },
+      { property: "og:title", content: "Your workspace · NUDGE" },
       { property: "og:description", content: "Pastel lists, boards and calendars with Mochi the cat." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

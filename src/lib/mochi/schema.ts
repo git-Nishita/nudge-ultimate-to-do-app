@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { DEFAULT_SETTINGS } from "./sample-data";
+import { isSpotifyPath } from "./spotify";
 import type { Settings, WorkspaceData } from "./types";
 
 const subtask = z.object({ id: z.string(), text: z.string(), completed: z.boolean() });
@@ -35,8 +36,9 @@ const settings = z
     mood: z.enum(["focused", "chill", "productive", "sleepy"]),
     sidebarCollapsed: z.boolean(),
     viewMode: z.enum(["list", "kanban", "calendar"]),
-    calloutOpen: z.record(z.boolean()),
-    spotifyUri: z.string(),
+    calloutOpen: z.record(z.string(), z.boolean()),
+    // Only accept a real "kind/id" Spotify path so a tampered backup can't point the player elsewhere.
+    spotifyUri: z.string().refine(isSpotifyPath),
   })
   .partial();
 
@@ -47,7 +49,7 @@ const backup = z.object({
   settings: settings.optional(),
 });
 
-/** Parse an exported backup; throws a friendly error when the file isn't a MochiTask backup. */
+/** Parse an exported backup; throws a friendly error when the file isn't a NUDGE backup. */
 export function parseBackup(raw: string): WorkspaceData {
   let json: unknown;
   try {
@@ -56,7 +58,7 @@ export function parseBackup(raw: string): WorkspaceData {
     throw new Error("That file isn't valid JSON 🥺");
   }
   const res = backup.safeParse(json);
-  if (!res.success) throw new Error("This doesn't look like a MochiTask backup 🥺");
+  if (!res.success) throw new Error("This doesn't look like a NUDGE backup 🥺");
   return {
     version: 1,
     pages: res.data.pages,

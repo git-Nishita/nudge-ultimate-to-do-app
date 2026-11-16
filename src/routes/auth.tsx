@@ -8,9 +8,9 @@ import { MochiCat } from "@/components/mochi/MochiCat";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Sign in · MochiTask" },
-      { name: "description", content: "Sign in to MochiTask with your Google account to open your cozy task workspace." },
-      { property: "og:title", content: "Sign in · MochiTask" },
+      { title: "Sign in · NUDGE" },
+      { name: "description", content: "Sign in to NUDGE with your Google account to open your cozy task workspace." },
+      { property: "og:title", content: "Sign in · NUDGE" },
       { property: "og:description", content: "Your cozy task & habit workspace with Mochi the cat." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
