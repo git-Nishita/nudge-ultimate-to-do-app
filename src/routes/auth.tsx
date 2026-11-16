@@ -73,7 +73,7 @@ function AuthPage() {
         <div className="mx-auto mb-4 grid size-24 place-items-center rounded-3xl bg-blush shadow-soft">
           <MochiCat pose="normal" size={72} />
         </div>
-        <h1 className="font-display text-3xl font-bold">MochiTask</h1>
+        <h1 className="font-display text-3xl font-bold">NUDGE</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Your cozy little workspace for tasks, habits and tea breaks. Mochi saved you a seat 🍵
         </p>
