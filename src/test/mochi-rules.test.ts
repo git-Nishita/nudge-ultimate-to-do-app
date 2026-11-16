@@ -101,3 +101,16 @@ describe("notes & backup", () => {
     expect(() => parseBackup('{"hello":1}')).toThrow();
   });
 });
+
+import { clampMinutes, useTimer as useTimerCustom } from "@/lib/mochi/timer";
+describe("custom pomodoro", () => {
+  it("clamps minutes to 1..120", () => {
+    expect(clampMinutes(0)).toBe(1);
+    expect(clampMinutes(500)).toBe(120);
+  });
+  it("custom focus length sets the clock when idle", () => {
+    useTimerCustom.getState().setMode("focus");
+    useTimerCustom.getState().setDuration("focus", 40);
+    expect(useTimerCustom.getState().remainingMs).toBe(40 * 60000);
+  });
+});

@@ -1,16 +1,18 @@
 import { useEffect } from "react";
 import { motion } from "framer-motion";
-import { Pause, Play, RotateCcw } from "lucide-react";
+import { Pause, Play, RotateCcw, Settings2 } from "lucide-react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { formatClock, TIMER_DURATIONS, useTimer } from "@/lib/mochi/timer";
+import { formatClock, useTimer } from "@/lib/mochi/timer";
 import { useMochi } from "@/lib/mochi/store";
 import { playCelebration } from "@/lib/mochi/sound";
 import { burst } from "@/lib/mochi/effects";
 import { cn } from "@/lib/utils";
 
 export function PomodoroTimer({ compact = false }: { compact?: boolean }) {
-  const { mode, running, remainingMs, start, pause, reset, setMode, tick } = useTimer();
+  const { mode, running, remainingMs, start, pause, reset, setMode, tick, durations, setDuration } = useTimer();
   const soundOn = useMochi((s) => s.settings.soundOn);
 
   useEffect(() => {
@@ -26,7 +28,7 @@ export function PomodoroTimer({ compact = false }: { compact?: boolean }) {
     return () => clearInterval(iv);
   }, [running, tick, soundOn, mode]);
 
-  const pct = 1 - remainingMs / TIMER_DURATIONS[mode];
+  const pct = 1 - remainingMs / durations[mode];
 
   if (compact) {
     return (
@@ -55,7 +57,7 @@ export function PomodoroTimer({ compact = false }: { compact?: boolean }) {
               mode === m ? "bg-card text-foreground shadow-soft" : "text-muted-foreground",
             )}
           >
-            {m === "focus" ? "🌸 Focus 25" : "🍵 Tea 5"}
+            {m === "focus" ? `🌸 Focus ${durations.focus / 60000}` : `🍵 Tea ${durations.break / 60000}`}
           </button>
         ))}
       </div>
@@ -91,6 +93,37 @@ export function PomodoroTimer({ compact = false }: { compact?: boolean }) {
         <Button variant="soft" size="icon-sm" className="h-8 w-8" onClick={reset} aria-label="Reset timer">
           <RotateCcw />
         </Button>
+        <Popover>
+          <PopoverTrigger asChild>
+            <Button variant="soft" size="icon-sm" className="h-8 w-8" aria-label="Customize timer">
+              <Settings2 />
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent className="w-56 space-y-2 rounded-2xl">
+            <div className="font-display text-sm font-bold">Timer lengths (minutes)</div>
+            {(["focus", "break"] as const).map((m) => (
+              <label key={m} className="flex items-center justify-between gap-2 text-xs">
+                {m === "focus" ? "🌸 Focus" : "🍵 Tea break"}
+                <Input
+                  type="number"
+                  min={1}
+                  max={120}
+                  aria-label={m === "focus" ? "Focus minutes" : "Break minutes"}
+                  className="h-8 w-20"
+                  value={durations[m] / 60000}
+                  onChange={(e) => setDuration(m, Number(e.target.value))}
+                />
+              </label>
+            ))}
+            <div className="flex flex-wrap gap-1 pt-1">
+              {([[25, 5], [50, 10], [15, 3]] as const).map(([f, b]) => (
+                <Button key={f} size="sm" variant="soft" className="h-7 px-2 text-[11px]" onClick={() => { setDuration("focus", f); setDuration("break", b); }}>
+                  {f}/{b}
+                </Button>
+              ))}
+            </div>
+          </PopoverContent>
+        </Popover>
       </div>
     </div>
   );
